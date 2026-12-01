@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b4e">
+  <meta name="description" content="ADITYA Tours & Travels quotation system">
+  <title>ADITYA Quotation System</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">A</div>
+    <div><strong>ADITYA</strong><small>TOURS & TRAVELS</small></div>
+  </div>
+  <select id="language" aria-label="Language">
+    <option value="en">English</option><option value="mr">मराठी</option>
+  </select>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="eyebrow" data-en="BUSINESS QUOTATION TOOL" data-mr="व्यवसाय कोटेशन प्रणाली">BUSINESS QUOTATION TOOL</p>
+    <h1 data-en="Create a trip quotation" data-mr="प्रवासाचे कोटेशन तयार करा">Create a trip quotation</h1>
+    <p data-en="Calculate customer price, partner cost and estimated profit in one place."
+       data-mr="ग्राहक दर, पार्टनर खर्च आणि अंदाजे नफा एकाच ठिकाणी मोजा.">Calculate customer price, partner cost and estimated profit in one place.</p>
+  </section>
+
+  <section class="panel">
+    <h2 data-en="1. Customer & trip details" data-mr="१. ग्राहक आणि प्रवासाची माहिती">1. Customer & trip details</h2>
+    <div class="grid">
+      <label><span data-en="Customer name" data-mr="ग्राहकाचे नाव">Customer name</span><input id="customer" placeholder="Customer name"></label>
+      <label><span data-en="Mobile number" data-mr="मोबाईल नंबर">Mobile number</span><input id="phone" inputmode="tel" placeholder="Mobile number"></label>
+      <label><span data-en="Pickup location" data-mr="पिकअप ठिकाण">Pickup location</span><input id="pickup" placeholder="e.g. Dombivli"></label>
+      <label><span data-en="Destination / route" data-mr="गंतव्य / मार्ग">Destination / route</span><input id="destination" placeholder="e.g. Shirdi - Shani Shingnapur"></label>
+      <label><span data-en="Travel date" data-mr="प्रवासाची तारीख">Travel date</span><input id="date" type="date"></label>
+      <label><span data-en="Vehicle" data-mr="वाहन">Vehicle</span><select id="vehicle"><option value="Aura">Hyundai Aura</option><option value="Ertiga">Maruti Suzuki Ertiga</option><option value="Partner">Partner vehicle</option></select></label>
+      <label><span data-en="Total kilometres" data-mr="एकूण किलोमीटर">Total kilometres</span><input id="km" type="number" min="0" value="300"></label>
+      <label><span data-en="Rate per km (₹)" data-mr="प्रति किलोमीटर दर (₹)">Rate per km (₹)</span><input id="rate" type="number" min="0" step="0.5" value="14"></label>
+      <label><span data-en="Extra days / driver allowance (₹)" data-mr="अतिरिक्त दिवस / ड्रायव्हर भत्ता (₹)">Extra days / driver allowance (₹)</span><input id="driver" type="number" min="0" value="0"></label>
+      <label><span data-en="Toll (₹)" data-mr="टोल (₹)">Toll (₹)</span><input id="toll" type="number" min="0" value="0"></label>
+      <label><span data-en="Parking (₹)" data-mr="पार्किंग (₹)">Parking (₹)</span><input id="parking" type="number" min="0" value="0"></label>
+      <label><span data-en="Hotel / stay (₹)" data-mr="हॉटेल / मुक्काम (₹)">Hotel / stay (₹)</span><input id="hotel" type="number" min="0" value="0"></label>
+      <label><span data-en="Meals / other expenses (₹)" data-mr="जेवण / इतर खर्च (₹)">Meals / other expenses (₹)</span><input id="other" type="number" min="0" value="0"></label>
+      <label><span data-en="Discount (₹)" data-mr="सूट (₹)">Discount (₹)</span><input id="discount" type="number" min="0" value="0"></label>
+      <label><span data-en="Customer final price override (₹, optional)" data-mr="ग्राहक अंतिम किंमत (₹, ऐच्छिक)">Customer final price override (₹, optional)</span><input id="override" type="number" min="0" placeholder="Leave blank for automatic"></label>
+    </div>
+    <label class="full"><span data-en="Inclusions / notes" data-mr="समाविष्ट सेवा / नोंदी">Inclusions / notes</span><textarea id="notes" rows="3" placeholder="Vehicle, driver, fuel, itinerary, exclusions..."></textarea></label>
+  </section>
+
+  <section class="panel">
+    <h2 data-en="2. Partner & internal cost" data-mr="२. पार्टनर आणि अंतर्गत खर्च">2. Partner & internal cost</h2>
+    <div class="grid">
+      <label><span data-en="Partner vehicle cost (₹)" data-mr="पार्टनर वाहन खर्च (₹)">Partner vehicle cost (₹)</span><input id="partner" type="number" min="0" value="0"></label>
+      <label><span data-en="Fuel / own vehicle cost (₹)" data-mr="इंधन / स्वतःच्या वाहनाचा खर्च (₹)">Fuel / own vehicle cost (₹)</span><input id="fuel" type="number" min="0" value="0"></label>
+      <label><span data-en="Other business cost (₹)" data-mr="इतर व्यवसाय खर्च (₹)">Other business cost (₹)</span><input id="businessCost" type="number" min="0" value="0"></label>
+      <label><span data-en="Advance received (₹)" data-mr="मिळालेली आगाऊ रक्कम (₹)">Advance received (₹)</span><input id="advance" type="number" min="0" value="0"></label>
+    </div>
+    <p class="hint" data-en="Internal costs and estimated profit are not included in the customer PDF."
+       data-mr="अंतर्गत खर्च आणि अंदाजे नफा ग्राहक PDF मध्ये दाखवला जाणार नाही.">Internal costs and estimated profit are not included in the customer PDF.</p>
+  </section>
+
+  <section class="results">
+    <div class="result"><span data-en="Customer quotation" data-mr="ग्राहक कोटेशन">Customer quotation</span><strong id="customerTotal">₹0</strong></div>
+    <div class="result"><span data-en="Estimated internal cost" data-mr="अंदाजे अंतर्गत खर्च">Estimated internal cost</span><strong id="costTotal">₹0</strong></div>
+    <div class="result profit"><span data-en="Estimated profit" data-mr="अंदाजे नफा">Estimated profit</span><strong id="profitTotal">₹0</strong></div>
+    <div class="result"><span data-en="Balance after advance" data-mr="आगाऊ रक्कम वजा शिल्लक">Balance after advance</span><strong id="balanceTotal">₹0</strong></div>
+  </section>
+
+  <div class="actions">
+    <button class="primary" id="pdfBtn" data-en="Customer quotation PDF / Print" data-mr="ग्राहक कोटेशन PDF / प्रिंट">Customer quotation PDF / Print</button>
+    <button class="secondary" id="saveBtn" data-en="Save this quotation" data-mr="हे कोटेशन सेव्ह करा">Save this quotation</button>
+    <button class="secondary" id="whatsappBtn" data-en="Share summary on WhatsApp" data-mr="WhatsApp वर सारांश पाठवा">Share summary on WhatsApp</button>
+  </div>
+
+  <section class="panel">
+    <div class="section-head"><h2 data-en="Saved quotations" data-mr="सेव्ह केलेली कोटेशन्स">Saved quotations</h2><button class="small danger" id="clearBtn" data-en="Clear all" data-mr="सर्व हटवा">Clear all</button></div>
+    <div id="savedList" class="saved-list"><p class="hint">No quotations saved yet.</p></div>
+  </section>
+</main>
+
+<footer>ADITYA TOUR'S AND TRAVELS · EXPLORE MAHARASHTRA & BEYOND</footer>
+<div id="printArea"></div>
+<script src="app.js"></script>
+</body>
+</html>
