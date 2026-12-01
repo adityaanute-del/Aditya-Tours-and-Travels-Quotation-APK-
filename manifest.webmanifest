@@ -1,11 +1,12 @@
+
 {
   "name": "ADITYA Quotation System",
   "short_name": "ADITYA Quote",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f3f6fa",
   "theme_color": "#102b4e",
-  "description": "ADITYA Tours & Travels quotation system",
   "icons": [
     {
       "src": "icons/icon-192.png",
